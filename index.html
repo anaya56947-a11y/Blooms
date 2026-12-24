@@ -1,438 +1,564 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>For My Wifey</title>
+
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Parisienne&display=swap');
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  body {
-    background: #14110e;
-    color: #2c241e;
-    font-family: 'Lora', Georgia, serif;
-    min-height: 100dvh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-  }
+body {
+  background: #14110e;
+  color: #2c241e;
+  font-family: 'Lora', Georgia, serif;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
-  .app {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    height: 100dvh;
-    overflow: hidden;
-    background: #14110e;
-  }
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  overflow: hidden;
+  background: #14110e;
+}
 
-  .screen {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
-  .screen.active {
-    display: flex;
-    animation: fadeIn 0.55s ease;
-  }
+.screen.active {
+  display: flex;
+  animation: fadeIn 0.55s ease;
+}
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: scale(1.015); }
-    to { opacity: 1; transform: scale(1); }
-  }
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
 
-  .scene-wrap {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  .scene-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    user-select: none;
-  }
+.scene-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
 
-  .instruction-banner {
-    position: absolute;
-    top: 66px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(26, 21, 17, 0.9);
-    border: 1px solid rgba(223, 203, 178, 0.35);
-    color: #f7eedf;
-    padding: 10px 20px;
-    border-radius: 999px;
-    font-size: 0.86rem;
-    font-style: italic;
-    white-space: nowrap;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.45);
-    z-index: 25;
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.35s ease;
-  }
+/* Instructions */
 
-  .instruction-banner.hidden {
-    opacity: 0;
-    transform: translate(-50%, -10px);
-  }
+.instruction-banner {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(26,21,17,0.9);
+  border: 1px solid rgba(223,203,178,0.35);
+  color: #f7eedf;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-style: italic;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.45);
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
 
-  .door-cta {
-    position: absolute;
-    bottom: 12%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(222, 207, 185, 0.94);
-    color: #2a1f18;
-    border: 1.5px solid #85725d;
-    border-radius: 999px;
-    padding: 14px 34px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.35rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    cursor: pointer;
-  }
+.instruction-banner.hidden {
+  opacity: 0;
+  transform: translate(-50%,-10px);
+}
 
-  .map-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
+/* Entrance */
 
-  .map-stage img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.door-cta {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(222,207,185,0.94);
+  color: #2a1f18;
+  border: 1.5px solid #85725d;
+  border-radius: 999px;
+  padding: 14px 34px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  cursor: pointer;
+}
 
-  .hotspot {
-    position: absolute;
-    width: 14%;
-    height: 11%;
-    transform: translate(-50%, -50%);
-    background: transparent;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 15;
-  }
+/* Counter: show the complete image */
 
-  .hotspot::before {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border: 2px dashed rgba(255, 250, 240, 0.85);
-    border-radius: 50%;
-    animation: pulseGlow 1.8s infinite;
-  }
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-  @keyframes pulseGlow {
-    0% { transform: scale(0.92); opacity: 0.85; }
-    50% { transform: scale(1.14); opacity: 0.35; }
-    100% { transform: scale(0.92); opacity: 0.85; }
-  }
+.map-stage > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
 
-  .hotspot.picked::before {
-    display: none;
-  }
+/* Invisible flower click areas */
 
-  .hotspot.picked::after {
-    content: "✓";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #5b2833;
-    color: #f6efe6;
-    font-family: 'Lora', serif;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 26px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
-  }
+.hotspot {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  background: transparent;
+  border: 0;
+  border-radius: 45%;
+  cursor: pointer;
+  z-index: 15;
+  opacity: 0;
+  padding: 0;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  .top-hud {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    right: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 20;
-    pointer-events: none;
-  }
+.hotspot:focus,
+.hotspot:focus-visible {
+  outline: none;
+}
 
-  .hud-pill {
-    pointer-events: auto;
-    background: rgba(36, 29, 23, 0.88);
-    color: #f3e9dc;
-    border: 1px solid rgba(223, 203, 178, 0.3);
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-size: 0.85rem;
-  }
+/* Top counter buttons */
 
-  .complete-btn {
-    pointer-events: auto;
-    background: #46342c;
-    color: #b8aba0;
-    border: 1px solid rgba(223, 203, 178, 0.2);
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.85rem;
-    cursor: not-allowed;
-    opacity: 0.65;
-    transition: all 0.25s ease;
-  }
+.top-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  pointer-events: none;
+}
 
-  .complete-btn.ready {
-    background: #5b2833;
-    color: #f8f1e8;
-    border-color: rgba(248, 241, 232, 0.35);
-    cursor: pointer;
-    opacity: 1;
-  }
+.hud-pill {
+  pointer-events: auto;
+  background: rgba(36,29,23,0.88);
+  color: #f3e9dc;
+  border: 1px solid rgba(223,203,178,0.3);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
 
-  .card-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(12, 9, 7, 0.65);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 40;
-    padding: 16px;
-  }
+.complete-btn {
+  pointer-events: auto;
+  background: #46342c;
+  color: #b8aba0;
+  border: 1px solid rgba(223,203,178,0.2);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.85rem;
+  cursor: not-allowed;
+  opacity: 0.65;
+  transition: all 0.25s ease;
+}
 
-  .card-backdrop.open {
-    display: flex;
-  }
+.complete-btn.ready {
+  background: #5b2833;
+  color: #f8f1e8;
+  border-color: rgba(248,241,232,0.35);
+  cursor: pointer;
+  opacity: 1;
+}
 
-  .paper-surface {
-    background-color: #d8cab2;
-    background-image:
-      linear-gradient(135deg, rgba(255,250,240,0.22) 0%, rgba(153,131,104,0.18) 45%, rgba(255,248,236,0.2) 100%),
-      radial-gradient(ellipse at 20% 25%, rgba(255,253,248,0.4) 0%, transparent 55%);
-  }
+/* Flower notes */
 
-  .flower-card {
-    width: 100%;
-    max-width: 448px;
-    padding: 24px 22px 22px;
-    border-radius: 20px;
-    border: 3px solid var(--accent-border, #c4b496);
-    color: #2a201a;
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
-    position: relative;
-  }
+.card-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12,9,7,0.65);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 40;
+  padding: 16px;
+}
 
-  .card-close {
-    position: absolute;
-    top: 12px;
-    right: 14px;
-    background: transparent;
-    border: none;
-    font-size: 1.45rem;
-    color: #554437;
-    cursor: pointer;
-  }
+.card-backdrop.open {
+  display: flex;
+}
 
-  .flower-name {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 2.1rem;
-    font-weight: 600;
-    color: var(--accent-title, #4c1822);
-    margin-bottom: 6px;
-  }
+.paper-surface {
+  background-color: #d8cab2;
+  background-image:
+    linear-gradient(135deg, rgba(255,250,240,0.22), rgba(153,131,104,0.18), rgba(255,248,236,0.2)),
+    radial-gradient(ellipse at 20% 25%, rgba(255,253,248,0.4), transparent 55%);
+}
 
-  .flower-meaning {
-    font-style: italic;
-    font-size: 0.96rem;
-    color: #554a3f;
-    margin-bottom: 12px;
-  }
+.flower-card {
+  width: 100%;
+  max-width: 448px;
+  padding: 24px 22px 22px;
+  border-radius: 20px;
+  border: 3px solid var(--accent-border,#c4b496);
+  color: #2a201a;
+  box-shadow: 0 14px 38px rgba(0,0,0,0.55);
+  position: relative;
+}
 
-  .flower-note {
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: #31261f;
-    margin-bottom: 18px;
-  }
+.card-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 1.45rem;
+  color: #554437;
+  cursor: pointer;
+}
 
-  .toggle-btn {
-    width: 100%;
-    border: none;
-    border-radius: 999px;
-    padding: 12px 20px;
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.98rem;
-    color: #fdfaf5;
-    background: var(--accent-btn, #561f2d);
-    cursor: pointer;
-  }
+.flower-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--accent-title,#4c1822);
+  margin-bottom: 6px;
+}
 
-  .bouquet-overlay {
-    position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 12px;
-    z-index: 10;
-  }
+.flower-meaning {
+  font-style: italic;
+  font-size: 0.96rem;
+  color: #554a3f;
+  margin-bottom: 12px;
+}
 
-  .secondary-btn {
-    background: rgba(225, 212, 192, 0.96);
-    color: #2a201a;
-    border: 1.5px solid #85725d;
-    border-radius: 999px;
-    padding: 12px 24px;
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.95rem;
-    cursor: pointer;
-    white-space: nowrap;
-  }
+.flower-note {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #31261f;
+  margin-bottom: 18px;
+}
 
-  .envelope-bg {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+.toggle-btn {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.98rem;
+  color: #fdfaf5;
+  background: var(--accent-btn,#561f2d);
+  cursor: pointer;
+}
 
-  .envelope-bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('counter.jpg');
-    background-size: cover;
-    background-position: center;
-    filter: blur(6px) brightness(0.45);
-    z-index: 1;
-  }
+/* Buttons */
 
-  .envelope-container {
-    position: relative;
-    z-index: 2;
-    width: 88%;
-    max-width: 380px;
-    cursor: pointer;
-  }
+.bouquet-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
 
-  .envelope-img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-  }
+.secondary-btn {
+  background: rgba(225,212,192,0.96);
+  color: #2a201a;
+  border: 1.5px solid #85725d;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
 
-  .letter-box {
-    position: absolute;
-    inset: 0;
-    z-index: 30;
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: rgba(14, 11, 8, 0.72);
-    padding: 16px;
-  }
+/* Keepsake flower box */
 
-  .letter-box.active {
-    display: flex;
-    animation: fadeIn 0.45s ease;
-  }
+.gift-scene {
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(133,105,77,0.48), transparent 67%),
+    #241b15;
+}
 
+.gift-box-art {
+  position: relative;
+  width: min(100%,460px);
+  height: min(72dvh,650px);
+  margin-top: -24px;
+  isolation: isolate;
+}
+
+.box-base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.box-flower {
+  position: absolute;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(35,22,13,0.20));
+}
+
+/* White backgrounds on the JPG flower photos blend into the box.
+   Transparent PNGs keep their transparent backgrounds. */
+
+.box-flower.jpg-cutout {
+  mix-blend-mode: multiply;
+}
+
+/* Initial flower positions */
+
+.box-flower.sunflower {
+  width: 37%;
+  height: 35%;
+  left: 31%;
+  top: 15%;
+  transform: rotate(-10deg);
+}
+
+.box-flower.dahlia {
+  width: 35%;
+  height: 33%;
+  left: 5%;
+  top: 27%;
+  transform: rotate(-13deg);
+}
+
+.box-flower.peony {
+  width: 36%;
+  height: 34%;
+  left: 34%;
+  top: 35%;
+  transform: rotate(8deg);
+}
+
+.box-flower.rose {
+  width: 30%;
+  height: 30%;
+  left: 65%;
+  top: 31%;
+  transform: rotate(12deg);
+}
+
+.box-flower.forget {
+  width: 25%;
+  height: 25%;
+  left: 8%;
+  top: 51%;
+  transform: rotate(-8deg);
+}
+
+.box-flower.hydrangea {
+  width: 34%;
+  height: 32%;
+  left: 59%;
+  top: 51%;
+  transform: rotate(7deg);
+}
+
+.gift-message {
+  position: absolute;
+  bottom: 91px;
+  width: 90%;
+  text-align: center;
+  color: #f3e5d2;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+  z-index: 5;
+}
+
+/* Envelope */
+
+.envelope-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('counter.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px) brightness(0.45);
+  z-index: 1;
+}
+
+.envelope-container {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  max-width: 380px;
+  cursor: pointer;
+}
+
+.envelope-img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+}
+
+/* Letter */
+
+.letter-box {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(14,11,8,0.72);
+  padding: 16px;
+}
+
+.letter-box.active {
+  display: flex;
+  animation: fadeIn 0.45s ease;
+}
+
+.letter-stationery {
+  width: 100%;
+  max-width: 410px;
+  height: 82dvh;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+  background-image: url('letter.JPG');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  padding: 46px 30px 32px;
+  overflow: hidden;
+}
+
+.letter-scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.letter-scroll-content h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #442a1e;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.letter-scroll-content p {
+  font-family: 'Parisienne', cursive;
+  font-size: 1.38rem;
+  line-height: 1.5;
+  color: #38241a;
+  margin-bottom: 16px;
+}
+
+.letter-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+@media (max-width:380px) {
   .letter-stationery {
-    width: 100%;
-    max-width: 410px;
-    height: 82dvh;
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    background-image: url('letter.JPG');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
-    padding: 46px 30px 32px;
-    overflow: hidden;
-  }
-
-  .letter-scroll-content {
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 6px;
-  }
-
-  .letter-scroll-content h3 {
-    font-family: 'Great Vibes', cursive, serif;
-    font-size: 2rem;
-    font-weight: normal;
-    color: #442a1e;
-    margin-bottom: 20px;
-    text-align: center;
+    padding: 38px 22px 24px;
   }
 
   .letter-scroll-content p {
-    font-family: 'Great Vibes', cursive, serif;
-    font-size: 1.55rem;
-    line-height: 1.45;
-    color: #38241a;
-    margin-bottom: 16px;
+    font-size: 1.28rem;
   }
 
-  .letter-footer {
-    display: flex;
-    justify-content: center;
-    margin-top: 14px;
+  .gift-message {
+    font-size: 1.1rem;
   }
+}
 </style>
 </head>
-<body>
 
+<body>
 <div class="app">
+
+  <!-- SHOP ENTRANCE -->
 
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
-      <img src="door.PNG" alt="Flower shop door" class="scene-img" />
-      <button class="door-cta" onclick="showScreen('counterScreen')">Welcome baby :3</button>
+      <img src="door.PNG" alt="Flower shop door" class="scene-img">
+      <button class="door-cta" onclick="showScreen('counterScreen')">
+        Welcome baby :3
+      </button>
     </div>
   </section>
 
+  <!-- FLOWER COUNTER -->
+
   <section id="counterScreen" class="screen" onclick="hideHint('counterHint')">
+
     <div class="top-hud">
       <div class="hud-pill" id="countPill">0 / 7 in bouquet</div>
-      <button class="complete-btn" id="completeBtn" disabled onclick="handleCompleteBouquet()">Pick all 7</button>
+
+      <button class="complete-btn" id="completeBtn" disabled
+        onclick="event.stopPropagation(); handleCompleteBouquet()">
+        Pick all 7
+      </button>
     </div>
 
     <div class="instruction-banner" id="counterHint">
@@ -441,232 +567,391 @@
 
     <div class="scene-wrap">
       <div class="map-stage" id="mapStage">
-        <img src="counter.jpg" alt="Flower counter" />
+        <img src="counter.jpg" alt="Flower counter">
       </div>
     </div>
+
   </section>
+
+  <!-- FINAL FLOWER BOX -->
 
   <section id="bouquetScreen" class="screen">
-    <div class="scene-wrap">
-      <img src="bouquet.jpg" alt="Final bouquet" class="scene-img" />
+
+    <div class="scene-wrap gift-scene">
+
+      <div class="gift-box-art">
+
+        <img src="flower-box.JPEG"
+          alt="Open flower gift box"
+          class="box-base">
+
+        <img src="sunflower.jpg"
+          alt=""
+          class="box-flower jpg-cutout sunflower">
+
+        <img src="dahlia.jpg"
+          alt=""
+          class="box-flower jpg-cutout dahlia">
+
+        <img src="peony.PNG"
+          alt=""
+          class="box-flower peony">
+
+        <img src="gardenrose.jpg"
+          alt=""
+          class="box-flower jpg-cutout rose">
+
+        <img src="forgetmenot.PNG"
+          alt=""
+          class="box-flower forget">
+
+        <img src="hydrangea.PNG"
+          alt=""
+          class="box-flower jpg-cutout hydrangea">
+
+      </div>
+
+      <div class="gift-message">
+        A little box of everything I wish I could give you in person.
+      </div>
+
       <div class="bouquet-overlay">
-        <button class="secondary-btn" onclick="showScreen('counterScreen')">Back</button>
-        <button class="secondary-btn" style="background:#561f2d;color:#faf4ec;border-color:#561f2d;" onclick="showScreen('envelopeScreen')">Read Letter</button>
+
+        <button class="secondary-btn"
+          onclick="showScreen('counterScreen')">
+          Back
+        </button>
+
+        <button class="secondary-btn"
+          style="background:#561f2d;color:#faf4ec;border-color:#561f2d;"
+          onclick="showScreen('envelopeScreen')">
+          Read Letter
+        </button>
+
       </div>
     </div>
   </section>
 
-  <section id="envelopeScreen" class="screen" onclick="hideHint('envelopeHint')">
+  <!-- ENVELOPE -->
+
+  <section id="envelopeScreen" class="screen"
+    onclick="hideHint('envelopeHint')">
+
     <div class="instruction-banner" id="envelopeHint">
       Tap envelope to unfold the letter
     </div>
 
     <div class="envelope-bg">
       <div class="envelope-container" onclick="openLetter()">
-        <img src="envelope.PNG" alt="Vintage envelope: For My Queen" class="envelope-img" />
+        <img src="envelope.PNG"
+          alt="Vintage envelope: For My Queen"
+          class="envelope-img">
       </div>
     </div>
+
   </section>
 
+  <!-- LETTER -->
+
   <div class="letter-box" id="letterBox">
+
     <div class="letter-stationery">
+
       <div class="letter-scroll-content">
+
         <h3>Happy Anniversary, my prettiest love.</h3>
+
         <p>I'm so glad you suggested an anniversary because YES, I'll take every excuse to tell my wife how much I love her, adore her, and spoil her in whatever way I can, even though I never needed a reason in the first place.</p>
+
         <p>Thank you for being my constant through every mood and season. You never disappear on me, and I'm endlessly grateful for you, my angel.</p>
+
         <p>You know, my cutie patootie scrumptious choco chip babyY :3</p>
+
         <p>If every conscious thought of you bloomed into a flower, I'd have an entire field of the most breathtaking and dazzling flowers. Subconsciously you're already living there rent-free (sue me) tho.</p>
+
         <p>My prettiest haram, I love you.</p>
+
       </div>
+
       <div class="letter-footer">
-        <button class="secondary-btn" onclick="goToFront()">Back to Front</button>
+        <button class="secondary-btn" onclick="goToFront()">
+          Back to Front
+        </button>
       </div>
+
     </div>
   </div>
 
 </div>
 
+<!-- FLOWER NOTE POP-UP -->
+
 <div class="card-backdrop" id="cardBackdrop" onclick="closeCard(event)">
+
   <div class="flower-card paper-surface" id="flowerCard">
-    <button class="card-close" aria-label="Close" onclick="forceCloseCard()">&times;</button>
+
+    <button class="card-close" aria-label="Close"
+      onclick="forceCloseCard()">&times;</button>
+
     <div class="flower-name" id="cardName"></div>
     <div class="flower-meaning" id="cardMeaning"></div>
     <div class="flower-note" id="cardNote"></div>
-    <button class="toggle-btn" id="toggleBtn" onclick="toggleCurrentFlower()"></button>
+
+    <button class="toggle-btn" id="toggleBtn"
+      onclick="toggleCurrentFlower()"></button>
+
   </div>
 </div>
 
 <script>
-  const flowers = [
-    // Upper shelf (left to right)
-    {
-      id: "dahlia",
-      name: "Dahlia",
-      meaning: "Strength and standing tall in change",
-      note: "Because you stay my constant even when everything else is falling apart.",
-      x: 16, y: 36,
-      border: "#b4828b", title: "#521a28", btn: "#561f2d"
-    },
-    {
-      id: "forgetmenot",
-      name: "Forget-Me-Not",
-      meaning: "Faithfulness across miles and time",
-      note: "These soft blue blooms stand for remembrance, faithfulness and a bond that refuses to fade with time or distance. They remind me of you, strong and resilient yet precious and delicate. Carrying the promise never forget me. No matter how many miles or hours separate us, meri jaan. You're the closest to my heart and no one will ever take that spot.",
-      x: 42, y: 36,
-      border: "#9db7cf", title: "#2e4b66", btn: "#3b5f80"
-    },
-    {
-      id: "sunflower",
-      name: "Sunflower",
-      meaning: "Warmth, devotion, and following the light",
-      note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
-      x: 86, y: 36,
-      border: "#d8c47c", title: "#6d5211", btn: "#7a5e19"
-    },
-    // Lower shelf (left to right)
-    {
-      id: "lilyofthevalley",
-      name: "Lily of the Valley",
-      meaning: "Sweetness, quiet devotion and home",
-      note: "Traditionally carried in wedding bouquets they symbolise sweetness, quiet devotion and the return of happiness. To me, it just means finding home in someone and you, my forever love, are the closest thing to home I'll ever know :3",
-      x: 16, y: 58,
-      border: "#b9c4b0", title: "#3d4d35", btn: "#4d6144"
-    },
-    {
-      id: "peony",
-      name: "Peony",
-      meaning: "Lifelong partnership and grace",
-      note: "Peonies symbolise good fortune and lifelong partnership which fits us a little too well (ofc). Five years of marriage lore and nine years since we met you're the only person I'd choose in every single lifetime if that concept even exists.",
-      x: 39, y: 58,
-      border: "#d6a6b2", title: "#6f3344", btn: "#7e3d4f"
-    },
-    {
-      id: "gardenrose",
-      name: "Garden Rose",
-      meaning: "Layered, unhurried tenderness",
-      note: "Basically what loving you feels like: gentle, warm, and steady.",
-      x: 58, y: 58,
-      border: "#c48b8d", title: "#691d24", btn: "#75222a"
-    },
-    {
-      id: "hydrangea",
-      name: "Blue Hydrangea",
-      meaning: "Deep gratitude and being understood",
-      note: "Blue hydrangeas represent deep gratitude and true understanding—the kind where someone hears you without you having to over-explain. Thank you for always getting me, even through a screen when my words aren't coherent. My nervous system catches a break the moment I talk to you.",
-      x: 78, y: 58,
-      border: "#92a9cc", title: "#2b4269", btn: "#365380"
-    }
-  ];
 
-  const picked = new Set();
-  let activeFlower = null;
+const flowers = [
 
-  const mapStage = document.getElementById("mapStage");
-  const cardBackdrop = document.getElementById("cardBackdrop");
-  const flowerCard = document.getElementById("flowerCard");
-  const letterBox = document.getElementById("letterBox");
+  {
+    id: "dahlia",
+    name: "Dahlia",
+    meaning: "Strength and standing tall in change",
+    note: "Because you stay my constant even when everything else is falling apart.",
+    x: 16, y: 36,
+    border: "#b4828b", title: "#521a28", btn: "#561f2d"
+  },
 
-  flowers.forEach(f => {
-    const btn = document.createElement("button");
-    btn.className = "hotspot";
-    btn.id = `spot-${f.id}`;
-    btn.style.left = `${f.x}%`;
-    btn.style.top = `${f.y}%`;
-    btn.setAttribute("aria-label", f.name);
-    btn.onclick = (e) => {
-      e.stopPropagation();
-      hideHint("counterHint");
-      openCard(f);
-    };
-    mapStage.appendChild(btn);
+  {
+    id: "forgetmenot",
+    name: "Forget-Me-Not",
+    meaning: "Faithfulness across miles and time",
+    note: "These soft blue blooms stand for remembrance, faithfulness and a bond that refuses to fade with time or distance. They remind me of you, strong and resilient yet precious and delicate. Carrying the promise never forget me. No matter how many miles or hours separate us, meri jaan. You're the closest to my heart and no one will ever take that spot.",
+    x: 42, y: 36,
+    border: "#9db7cf", title: "#2e4b66", btn: "#3b5f80"
+  },
+
+  {
+    id: "sunflower",
+    name: "Sunflower",
+    meaning: "Warmth, devotion, and following the light",
+    note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
+    x: 86, y: 36,
+    border: "#d8c47c", title: "#6d5211", btn: "#7a5e19"
+  },
+
+  {
+    id: "lilyofthevalley",
+    name: "Lily of the Valley",
+    meaning: "Sweetness, quiet devotion and home",
+    note: "Traditionally carried in wedding bouquets they symbolise sweetness, quiet devotion and the return of happiness. To me, it just means finding home in someone and you, my forever love, are the closest thing to home I'll ever know :3",
+    x: 16, y: 58,
+    border: "#b9c4b0", title: "#3d4d35", btn: "#4d6144"
+  },
+
+  {
+    id: "peony",
+    name: "Peony",
+    meaning: "Lifelong partnership and grace",
+    note: "Peonies symbolise good fortune and lifelong partnership which fits us a little too well (ofc). Five years of marriage lore and nine years since we met you're the only person I'd choose in every single lifetime if that concept even exists.",
+    x: 39, y: 58,
+    border: "#d6a6b2", title: "#6f3344", btn: "#7e3d4f"
+  },
+
+  {
+    id: "gardenrose",
+    name: "Garden Rose",
+    meaning: "Layered, unhurried tenderness",
+    note: "Basically what loving you feels like: gentle, warm, and steady.",
+    x: 58, y: 58,
+    border: "#c48b8d", title: "#691d24", btn: "#75222a"
+  },
+
+  {
+    id: "hydrangea",
+    name: "Blue Hydrangea",
+    meaning: "Deep gratitude and being understood",
+    note: "Blue hydrangeas represent deep gratitude and true understanding—the kind where someone hears you without you having to over-explain. Thank you for always getting me, even through a screen when my words aren't coherent. My nervous system catches a break the moment I talk to you.",
+    x: 78, y: 58,
+    border: "#92a9cc", title: "#2b4269", btn: "#365380"
+  }
+
+];
+
+const picked = new Set();
+let activeFlower = null;
+
+const mapStage = document.getElementById("mapStage");
+const cardBackdrop = document.getElementById("cardBackdrop");
+const flowerCard = document.getElementById("flowerCard");
+const letterBox = document.getElementById("letterBox");
+
+/* Create invisible click areas */
+
+flowers.forEach(f => {
+
+  const btn = document.createElement("button");
+
+  btn.className = "hotspot";
+  btn.id = `spot-${f.id}`;
+  btn.setAttribute("aria-label", `Open ${f.name} note`);
+
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    hideHint("counterHint");
+    openCard(f);
   });
 
-  function showScreen(id) {
-    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    letterBox.classList.remove("active");
-    forceCloseCard();
+  mapStage.appendChild(btn);
+
+});
+
+/* Position invisible click areas over the displayed counter image */
+
+function positionHotspots() {
+
+  const img = mapStage.querySelector("img");
+
+  if (!img || !img.naturalWidth) return;
+
+  const stageRect = mapStage.getBoundingClientRect();
+  const imgRect = img.getBoundingClientRect();
+
+  flowers.forEach(f => {
+
+    const spot = document.getElementById(`spot-${f.id}`);
+
+    if (!spot) return;
+
+    spot.style.left =
+      `${imgRect.left - stageRect.left + (f.x / 100) * imgRect.width}px`;
+
+    spot.style.top =
+      `${imgRect.top - stageRect.top + (f.y / 100) * imgRect.height}px`;
+
+    spot.style.width = `${imgRect.width * 0.23}px`;
+    spot.style.height = `${imgRect.height * 0.22}px`;
+
+  });
+}
+
+const counterImage = mapStage.querySelector("img");
+
+counterImage.addEventListener("load", positionHotspots);
+window.addEventListener("resize", positionHotspots);
+
+if (counterImage.complete) {
+  positionHotspots();
+}
+
+/* Screen navigation */
+
+function showScreen(id) {
+
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  letterBox.classList.remove("active");
+  forceCloseCard();
+
+  if (id === "counterScreen") {
+    requestAnimationFrame(positionHotspots);
   }
+}
 
-  function hideHint(id) {
-    const hint = document.getElementById(id);
-    if (hint) hint.classList.add("hidden");
-  }
+function hideHint(id) {
+  const hint = document.getElementById(id);
+  if (hint) hint.classList.add("hidden");
+}
 
-  function openCard(flower) {
-    activeFlower = flower;
-    document.getElementById("cardName").textContent = flower.name;
-    document.getElementById("cardMeaning").textContent = flower.meaning;
-    document.getElementById("cardNote").textContent = flower.note;
+/* Flower note pop-up */
 
-    flowerCard.style.setProperty("--accent-border", flower.border);
-    flowerCard.style.setProperty("--accent-title", flower.title);
-    flowerCard.style.setProperty("--accent-btn", flower.btn);
+function openCard(flower) {
 
-    updateToggleBtn();
-    cardBackdrop.classList.add("open");
-  }
+  activeFlower = flower;
 
-  function updateToggleBtn() {
-    if (!activeFlower) return;
-    document.getElementById("toggleBtn").textContent = picked.has(activeFlower.id)
+  document.getElementById("cardName").textContent = flower.name;
+  document.getElementById("cardMeaning").textContent = flower.meaning;
+  document.getElementById("cardNote").textContent = flower.note;
+
+  flowerCard.style.setProperty("--accent-border", flower.border);
+  flowerCard.style.setProperty("--accent-title", flower.title);
+  flowerCard.style.setProperty("--accent-btn", flower.btn);
+
+  updateToggleBtn();
+  cardBackdrop.classList.add("open");
+}
+
+function updateToggleBtn() {
+
+  if (!activeFlower) return;
+
+  document.getElementById("toggleBtn").textContent =
+    picked.has(activeFlower.id)
       ? "In bouquet · Remove"
       : "Add to bouquet";
+}
+
+function toggleCurrentFlower() {
+
+  if (!activeFlower) return;
+
+  if (picked.has(activeFlower.id)) {
+    picked.delete(activeFlower.id);
+  } else {
+    picked.add(activeFlower.id);
   }
 
-  function toggleCurrentFlower() {
-    if (!activeFlower) return;
-    const spot = document.getElementById(`spot-${activeFlower.id}`);
-    if (picked.has(activeFlower.id)) {
-      picked.delete(activeFlower.id);
-      spot.classList.remove("picked");
-    } else {
-      picked.add(activeFlower.id);
-      spot.classList.add("picked");
-    }
-    updateToggleBtn();
-    updateHUD();
-  }
+  updateToggleBtn();
+  updateHUD();
+}
 
-  function updateHUD() {
-    document.getElementById("countPill").textContent = `${picked.size} / ${flowers.length} in bouquet`;
-    const btn = document.getElementById("completeBtn");
-    const allPicked = picked.size === flowers.length;
-    btn.disabled = !allPicked;
-    btn.classList.toggle("ready", allPicked);
-    btn.textContent = allPicked ? "Complete Bouquet" : `Pick all ${flowers.length}`;
-  }
+function updateHUD() {
 
-  function handleCompleteBouquet() {
-    if (picked.size === flowers.length) {
-      showScreen("bouquetScreen");
-    }
-  }
+  document.getElementById("countPill").textContent =
+    `${picked.size} / ${flowers.length} in bouquet`;
 
-  function openLetter() {
-    hideHint("envelopeHint");
-    letterBox.classList.add("active");
-  }
+  const btn = document.getElementById("completeBtn");
+  const allPicked = picked.size === flowers.length;
 
-  function goToFront() {
-    picked.clear();
-    flowers.forEach(f => {
-      const spot = document.getElementById(`spot-${f.id}`);
-      if (spot) spot.classList.remove("picked");
-    });
-    updateHUD();
-    document.getElementById("counterHint").classList.remove("hidden");
-    document.getElementById("envelopeHint").classList.remove("hidden");
-    showScreen("doorScreen");
-  }
+  btn.disabled = !allPicked;
+  btn.classList.toggle("ready", allPicked);
 
-  function closeCard(e) {
-    if (e.target === cardBackdrop) forceCloseCard();
-  }
+  btn.textContent = allPicked
+    ? "Complete Bouquet"
+    : `Pick all ${flowers.length}`;
+}
 
-  function forceCloseCard() {
-    cardBackdrop.classList.remove("open");
+function handleCompleteBouquet() {
+
+  if (picked.size === flowers.length) {
+    showScreen("bouquetScreen");
   }
+}
+
+/* Envelope and letter */
+
+function openLetter() {
+  hideHint("envelopeHint");
+  letterBox.classList.add("active");
+}
+
+function goToFront() {
+
+  picked.clear();
+  updateHUD();
+
+  document.getElementById("counterHint").classList.remove("hidden");
+  document.getElementById("envelopeHint").classList.remove("hidden");
+
+  showScreen("doorScreen");
+}
+
+function closeCard(e) {
+  if (e.target === cardBackdrop) forceCloseCard();
+}
+
+function forceCloseCard() {
+  cardBackdrop.classList.remove("open");
+}
+
 </script>
 </body>
 </html>

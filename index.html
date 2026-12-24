@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>For My Wifey</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Great+Vibes&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Great+Vibes&display=swap');
 
   * {
     box-sizing: border-box;
@@ -47,12 +47,12 @@
 
   .screen.active {
     display: flex;
-    animation: fadeIn 0.5s ease;
+    animation: fadeIn 0.55s ease;
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: scale(1.015); }
+    to { opacity: 1; transform: scale(1); }
   }
 
   .scene-wrap {
@@ -73,34 +73,30 @@
     user-select: none;
   }
 
-  /* Instruction overlay that fades out on first click */
   .instruction-banner {
     position: absolute;
-    top: 70px;
+    top: 66px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(26, 21, 17, 0.88);
+    background: rgba(26, 21, 17, 0.9);
     border: 1px solid rgba(223, 203, 178, 0.35);
     color: #f7eedf;
     padding: 10px 20px;
     border-radius: 999px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-style: italic;
     white-space: nowrap;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.45);
     z-index: 25;
     pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-    text-align: center;
+    transition: opacity 0.35s ease, transform 0.35s ease;
   }
 
   .instruction-banner.hidden {
     opacity: 0;
     transform: translate(-50%, -10px);
-    pointer-events: none;
   }
 
-  /* Door Screen */
   .door-cta {
     position: absolute;
     bottom: 12%;
@@ -117,13 +113,8 @@
     letter-spacing: 0.05em;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     cursor: pointer;
-    transition: transform 0.2s;
-  }
-  .door-cta:active {
-    transform: translateX(-50%) scale(0.96);
   }
 
-  /* Counter map stage */
   .map-stage {
     position: relative;
     width: 100%;
@@ -136,7 +127,6 @@
     object-fit: cover;
   }
 
-  /* Hotspots with pulsing rings */
   .hotspot {
     position: absolute;
     width: 14%;
@@ -153,16 +143,15 @@
     content: "";
     position: absolute;
     inset: -6px;
-    border: 2px dashed rgba(255, 255, 255, 0.65);
+    border: 2px dashed rgba(255, 250, 240, 0.85);
     border-radius: 50%;
     animation: pulseGlow 1.8s infinite;
-    opacity: 0.75;
   }
 
   @keyframes pulseGlow {
-    0% { transform: scale(0.9); opacity: 0.8; }
-    50% { transform: scale(1.15); opacity: 0.3; }
-    100% { transform: scale(0.9); opacity: 0.8; }
+    0% { transform: scale(0.92); opacity: 0.85; }
+    50% { transform: scale(1.14); opacity: 0.35; }
+    100% { transform: scale(0.92); opacity: 0.85; }
   }
 
   .hotspot.picked::before {
@@ -175,20 +164,19 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: #5b2833;
     color: #f6efe6;
     font-family: 'Lora', serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
-    line-height: 24px;
+    line-height: 26px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.6);
   }
 
-  /* HUD */
   .top-hud {
     position: absolute;
     top: 14px;
@@ -203,14 +191,12 @@
 
   .hud-pill {
     pointer-events: auto;
-    background: rgba(36, 29, 23, 0.85);
-    backdrop-filter: blur(4px);
+    background: rgba(36, 29, 23, 0.88);
     color: #f3e9dc;
     border: 1px solid rgba(223, 203, 178, 0.3);
     border-radius: 999px;
     padding: 8px 16px;
     font-size: 0.85rem;
-    letter-spacing: 0.02em;
   }
 
   .complete-btn {
@@ -223,8 +209,8 @@
     font-family: 'Lora', Georgia, serif;
     font-size: 0.85rem;
     cursor: not-allowed;
-    opacity: 0.6;
-    transition: all 0.3s ease;
+    opacity: 0.65;
+    transition: all 0.25s ease;
   }
 
   .complete-btn.ready {
@@ -233,10 +219,8 @@
     border-color: rgba(248, 241, 232, 0.35);
     cursor: pointer;
     opacity: 1;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
   }
 
-  /* Crumpled dark beige popup card */
   .card-backdrop {
     position: fixed;
     inset: 0;
@@ -250,17 +234,13 @@
 
   .card-backdrop.open {
     display: flex;
-    animation: fadeIn 0.2s ease;
   }
 
   .paper-surface {
     background-color: #d8cab2;
     background-image:
       linear-gradient(135deg, rgba(255,250,240,0.22) 0%, rgba(153,131,104,0.18) 45%, rgba(255,248,236,0.2) 100%),
-      linear-gradient(40deg, rgba(120,98,73,0.15) 0%, transparent 40%, rgba(120,98,73,0.14) 75%, transparent 100%),
-      radial-gradient(ellipse at 20% 25%, rgba(255,253,248,0.4) 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 75%, rgba(115,94,70,0.2) 0%, transparent 60%),
-      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+      radial-gradient(ellipse at 20% 25%, rgba(255,253,248,0.4) 0%, transparent 55%);
   }
 
   .flower-card {
@@ -270,16 +250,8 @@
     border-radius: 20px;
     border: 3px solid var(--accent-border, #c4b496);
     color: #2a201a;
-    box-shadow:
-      0 14px 38px rgba(0, 0, 0, 0.55),
-      inset 0 0 24px rgba(92, 73, 51, 0.25);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55);
     position: relative;
-    animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes slideUp {
-    from { transform: translateY(28px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
   }
 
   .card-close {
@@ -291,28 +263,25 @@
     font-size: 1.45rem;
     color: #554437;
     cursor: pointer;
-    line-height: 1;
   }
 
   .flower-name {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 2.15rem;
+    font-size: 2.1rem;
     font-weight: 600;
-    line-height: 1.05;
     color: var(--accent-title, #4c1822);
     margin-bottom: 6px;
   }
 
   .flower-meaning {
     font-style: italic;
-    font-size: 0.98rem;
+    font-size: 0.96rem;
     color: #554a3f;
     margin-bottom: 12px;
-    font-family: 'Lora', Georgia, serif;
   }
 
   .flower-note {
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     line-height: 1.5;
     color: #31261f;
     margin-bottom: 18px;
@@ -325,17 +294,11 @@
     padding: 12px 20px;
     font-family: 'Lora', Georgia, serif;
     font-size: 0.98rem;
-    font-weight: 500;
     color: #fdfaf5;
     background: var(--accent-btn, #561f2d);
     cursor: pointer;
-    transition: transform 0.12s;
-  }
-  .toggle-btn:active {
-    transform: scale(0.97);
   }
 
-  /* Bouquet screen */
   .bouquet-overlay {
     position: absolute;
     bottom: 24px;
@@ -356,10 +319,8 @@
     font-size: 0.95rem;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
 
-  /* Envelope & Letter flow */
   .envelope-bg {
     position: relative;
     width: 100%;
@@ -367,19 +328,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background-size: cover;
-    background-position: center;
   }
 
-  /* Blur backdrop on the counter image */
   .envelope-bg::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url('counter.JPEG');
+    background-image: url('counter.jpg');
     background-size: cover;
     background-position: center;
-    filter: blur(6px) brightness(0.4);
+    filter: blur(6px) brightness(0.45);
     z-index: 1;
   }
 
@@ -388,10 +346,6 @@
     z-index: 2;
     width: 88%;
     max-width: 380px;
-    perspective: 1000px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     cursor: pointer;
   }
 
@@ -400,29 +354,23 @@
     height: auto;
     border-radius: 6px;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   }
 
-  .envelope-container:active .envelope-img {
-    transform: scale(0.96);
-  }
-
-  /* Letter Page View */
   .letter-box {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 30;
     display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background: rgba(14, 11, 8, 0.7);
+    background: rgba(14, 11, 8, 0.72);
     padding: 16px;
   }
 
   .letter-box.active {
     display: flex;
-    animation: fadeIn 0.4s ease;
+    animation: fadeIn 0.45s ease;
   }
 
   .letter-stationery {
@@ -432,12 +380,11 @@
     border-radius: 12px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     background-image: url('letter.JPG');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    position: relative;
+    background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
-    padding: 50px 32px 36px 32px;
+    padding: 46px 30px 32px;
     overflow: hidden;
   }
 
@@ -447,39 +394,27 @@
     padding-right: 6px;
   }
 
-  /* Beautiful natural handwriting styling */
   .letter-scroll-content h3 {
     font-family: 'Great Vibes', cursive, serif;
-    font-size: 1.95rem;
+    font-size: 2rem;
     font-weight: normal;
     color: #442a1e;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     text-align: center;
   }
 
   .letter-scroll-content p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.25rem;
-    font-style: italic;
+    font-family: 'Great Vibes', cursive, serif;
+    font-size: 1.55rem;
     line-height: 1.45;
     color: #38241a;
-    margin-bottom: 18px;
-    text-indent: 12px;
-  }
-
-  .letter-scroll-content p.signature {
-    text-align: right;
-    font-family: 'Great Vibes', cursive, serif;
-    font-size: 1.8rem;
-    margin-top: 26px;
-    color: #38241a;
+    margin-bottom: 16px;
   }
 
   .letter-footer {
     display: flex;
     justify-content: center;
     margin-top: 14px;
-    z-index: 5;
   }
 </style>
 </head>
@@ -487,7 +422,6 @@
 
 <div class="app">
 
-  <!-- 1. DOOR SCREEN -->
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
       <img src="door.PNG" alt="Flower shop door" class="scene-img" />
@@ -495,29 +429,26 @@
     </div>
   </section>
 
-  <!-- 2. COUNTER SCREEN -->
   <section id="counterScreen" class="screen" onclick="hideHint('counterHint')">
     <div class="top-hud">
       <div class="hud-pill" id="countPill">0 / 7 in bouquet</div>
-      <button class="complete-btn" id="completeBtn" onclick="showScreen('bouquetScreen')">Complete Bouquet</button>
+      <button class="complete-btn" id="completeBtn" disabled onclick="handleCompleteBouquet()">Pick all 7</button>
     </div>
 
     <div class="instruction-banner" id="counterHint">
-      Tap flowers to add to your bouquet (pick at least 3)
+      tap flowers to add to your bouquet, gorgeous
     </div>
 
     <div class="scene-wrap">
       <div class="map-stage" id="mapStage">
-        <img src="counter.JPEG" alt="Flower counter" />
-        <!-- Hotspots are generated here -->
+        <img src="counter.jpg" alt="Flower counter" />
       </div>
     </div>
   </section>
 
-  <!-- 3. BOUQUET SCREEN -->
   <section id="bouquetScreen" class="screen">
     <div class="scene-wrap">
-      <img src="bouquet.JPEG" alt="Final bouquet" class="scene-img" />
+      <img src="bouquet.jpg" alt="Final bouquet" class="scene-img" />
       <div class="bouquet-overlay">
         <button class="secondary-btn" onclick="showScreen('counterScreen')">Back</button>
         <button class="secondary-btn" style="background:#561f2d;color:#faf4ec;border-color:#561f2d;" onclick="showScreen('envelopeScreen')">Read Letter</button>
@@ -525,7 +456,6 @@
     </div>
   </section>
 
-  <!-- 4. ENVELOPE SCREEN -->
   <section id="envelopeScreen" class="screen" onclick="hideHint('envelopeHint')">
     <div class="instruction-banner" id="envelopeHint">
       Tap envelope to unfold the letter
@@ -533,28 +463,20 @@
 
     <div class="envelope-bg">
       <div class="envelope-container" onclick="openLetter()">
-        <img src="envelope. PNG" alt="Vintage envelope: For My Queen" class="envelope-img" />
+        <img src="envelope.PNG" alt="Vintage envelope: For My Queen" class="envelope-img" />
       </div>
     </div>
   </section>
 
-  <!-- 5. LETTER VIEW SCREEN -->
   <div class="letter-box" id="letterBox">
     <div class="letter-stationery">
       <div class="letter-scroll-content">
         <h3>Happy Anniversary, my prettiest love.</h3>
-        
         <p>I'm so glad you suggested an anniversary because YES, I'll take every excuse to tell my wife how much I love her, adore her, and spoil her in whatever way I can, even though I never needed a reason in the first place.</p>
-        
         <p>Thank you for being my constant through every mood and season. You never disappear on me, and I'm endlessly grateful for you, my angel.</p>
-        
         <p>You know, my cutie patootie scrumptious choco chip babyY :3</p>
-        
         <p>If every conscious thought of you bloomed into a flower, I'd have an entire field of the most breathtaking and dazzling flowers. Subconsciously you're already living there rent-free (sue me) tho.</p>
-        
         <p>My prettiest haram, I love you.</p>
-        
-        <p class="signature">Forever yours</p>
       </div>
       <div class="letter-footer">
         <button class="secondary-btn" onclick="goToFront()">Back to Front</button>
@@ -564,7 +486,6 @@
 
 </div>
 
-<!-- FLOWER DETAIL CARD -->
 <div class="card-backdrop" id="cardBackdrop" onclick="closeCard(event)">
   <div class="flower-card paper-surface" id="flowerCard">
     <button class="card-close" aria-label="Close" onclick="forceCloseCard()">&times;</button>
@@ -577,77 +498,63 @@
 
 <script>
   const flowers = [
-    // Upper shelf flowers
+    // Upper shelf (left to right)
     {
-      id: "sunflower",
-      name: "Sunflower",
-      meaning: "Warmth, devotion, and following the light",
-      note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
-      x: 18, y: 24,
-      border: "#d8c47c",
-      title: "#6d5211",
-      btn: "#7a5e19"
+      id: "dahlia",
+      name: "Dahlia",
+      meaning: "Strength and standing tall in change",
+      note: "Because you stay my constant even when everything else is falling apart.",
+      x: 16, y: 36,
+      border: "#b4828b", title: "#521a28", btn: "#561f2d"
     },
     {
       id: "forgetmenot",
       name: "Forget-Me-Not",
       meaning: "Faithfulness across miles and time",
       note: "These soft blue blooms stand for remembrance, faithfulness and a bond that refuses to fade with time or distance. They remind me of you, strong and resilient yet precious and delicate. Carrying the promise never forget me. No matter how many miles or hours separate us, meri jaan. You're the closest to my heart and no one will ever take that spot.",
-      x: 39, y: 31,
-      border: "#9db7cf",
-      title: "#2e4b66",
-      btn: "#3b5f80"
+      x: 42, y: 36,
+      border: "#9db7cf", title: "#2e4b66", btn: "#3b5f80"
+    },
+    {
+      id: "sunflower",
+      name: "Sunflower",
+      meaning: "Warmth, devotion, and following the light",
+      note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
+      x: 86, y: 36,
+      border: "#d8c47c", title: "#6d5211", btn: "#7a5e19"
+    },
+    // Lower shelf (left to right)
+    {
+      id: "lilyofthevalley",
+      name: "Lily of the Valley",
+      meaning: "Sweetness, quiet devotion and home",
+      note: "Traditionally carried in wedding bouquets they symbolise sweetness, quiet devotion and the return of happiness. To me, it just means finding home in someone and you, my forever love, are the closest thing to home I'll ever know :3",
+      x: 16, y: 58,
+      border: "#b9c4b0", title: "#3d4d35", btn: "#4d6144"
     },
     {
       id: "peony",
       name: "Peony",
       meaning: "Lifelong partnership and grace",
       note: "Peonies symbolise good fortune and lifelong partnership which fits us a little too well (ofc). Five years of marriage lore and nine years since we met you're the only person I'd choose in every single lifetime if that concept even exists.",
-      x: 55, y: 28,
-      border: "#d6a6b2",
-      title: "#6f3344",
-      btn: "#7e3d4f"
-    },
-    {
-      id: "lilyofthevalley",
-      name: "Lily of the Valley",
-      meaning: "Sweetness, quiet devotion and home",
-      note: "Traditionally carried in wedding bouquets they symbolise sweetness, quiet devotion and the return of happiness. To me, it just means finding home in someone and you, my forever love, are the closest thing to home I'll ever know :3",
-      x: 69, y: 31,
-      border: "#b9c4b0",
-      title: "#3d4d35",
-      btn: "#4d6144"
-    },
-    // Main counter workspace
-    {
-      id: "hydrangea",
-      name: "Blue Hydrangea",
-      meaning: "Deep gratitude and being understood",
-      note: "Blue hydrangeas represent deep gratitude and true understanding—the kind where someone hears you without you having to over-explain. Thank you for always getting me, even through a screen when my words aren't coherent. My nervous system catches a break the moment I talk to you.",
-      x: 30, y: 62,
-      border: "#92a9cc",
-      title: "#2b4269",
-      btn: "#365380"
+      x: 39, y: 58,
+      border: "#d6a6b2", title: "#6f3344", btn: "#7e3d4f"
     },
     {
       id: "gardenrose",
       name: "Garden Rose",
       meaning: "Layered, unhurried tenderness",
       note: "Basically what loving you feels like: gentle, warm, and steady.",
-      x: 55, y: 62,
-      border: "#c48b8d",
-      title: "#691d24",
-      btn: "#75222a"
+      x: 58, y: 58,
+      border: "#c48b8d", title: "#691d24", btn: "#75222a"
     },
     {
-      id: "dahlia",
-      name: "Dahlia",
-      meaning: "Strength and standing tall in change",
-      note: "Because you stay my constant even when everything else is falling apart.",
-      x: 82, y: 62,
-      border: "#b4828b",
-      title: "#521a28",
-      btn: "#561f2d"
+      id: "hydrangea",
+      name: "Blue Hydrangea",
+      meaning: "Deep gratitude and being understood",
+      note: "Blue hydrangeas represent deep gratitude and true understanding—the kind where someone hears you without you having to over-explain. Thank you for always getting me, even through a screen when my words aren't coherent. My nervous system catches a break the moment I talk to you.",
+      x: 78, y: 58,
+      border: "#92a9cc", title: "#2b4269", btn: "#365380"
     }
   ];
 
@@ -659,7 +566,6 @@
   const flowerCard = document.getElementById("flowerCard");
   const letterBox = document.getElementById("letterBox");
 
-  // Build the hotspots
   flowers.forEach(f => {
     const btn = document.createElement("button");
     btn.className = "hotspot";
@@ -669,7 +575,7 @@
     btn.setAttribute("aria-label", f.name);
     btn.onclick = (e) => {
       e.stopPropagation();
-      hideHint('counterHint');
+      hideHint("counterHint");
       openCard(f);
     };
     mapStage.appendChild(btn);
@@ -703,8 +609,7 @@
 
   function updateToggleBtn() {
     if (!activeFlower) return;
-    const btn = document.getElementById("toggleBtn");
-    btn.textContent = picked.has(activeFlower.id)
+    document.getElementById("toggleBtn").textContent = picked.has(activeFlower.id)
       ? "In bouquet · Remove"
       : "Add to bouquet";
   }
@@ -726,36 +631,32 @@
   function updateHUD() {
     document.getElementById("countPill").textContent = `${picked.size} / ${flowers.length} in bouquet`;
     const btn = document.getElementById("completeBtn");
-    if (picked.size >= 3) {
-      btn.classList.add("ready");
-      btn.textContent = "Complete Bouquet";
-      btn.style.cursor = "pointer";
-    } else {
-      btn.classList.remove("ready");
-      btn.textContent = "Pick at least 3";
-      btn.style.cursor = "not-allowed";
+    const allPicked = picked.size === flowers.length;
+    btn.disabled = !allPicked;
+    btn.classList.toggle("ready", allPicked);
+    btn.textContent = allPicked ? "Complete Bouquet" : `Pick all ${flowers.length}`;
+  }
+
+  function handleCompleteBouquet() {
+    if (picked.size === flowers.length) {
+      showScreen("bouquetScreen");
     }
   }
 
   function openLetter() {
-    hideHint('envelopeHint');
+    hideHint("envelopeHint");
     letterBox.classList.add("active");
   }
 
   function goToFront() {
-    // Reset flower selection
     picked.clear();
     flowers.forEach(f => {
       const spot = document.getElementById(`spot-${f.id}`);
       if (spot) spot.classList.remove("picked");
     });
     updateHUD();
-
-    // Reset instruction banners
-    document.getElementById('counterHint').classList.remove('hidden');
-    document.getElementById('envelopeHint').classList.remove('hidden');
-
-    // Return to start
+    document.getElementById("counterHint").classList.remove("hidden");
+    document.getElementById("envelopeHint").classList.remove("hidden");
     showScreen("doorScreen");
   }
 

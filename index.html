@@ -162,6 +162,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   z-index: 20;
   pointer-events: none;
 }
@@ -173,7 +174,9 @@ body {
   border: 1px solid rgba(223, 203, 178, 0.3);
   border-radius: 999px;
   padding: 9px 15px;
+  font-family: 'Lora', Georgia, serif;
   font-size: 0.82rem;
+  cursor: pointer;
 }
 
 .complete-btn {
@@ -522,7 +525,7 @@ body {
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
       <img src="door.PNG" alt="Flower shop door" class="scene-img">
-      <button class="door-cta" onclick="showScreen('counterScreen')">
+      <button class="door-cta" onclick="startMusic(); showScreen('counterScreen')">
         Welcome baby :3
       </button>
     </div>
@@ -534,6 +537,7 @@ body {
 
     <div class="top-hud">
       <div class="hud-pill" id="countPill">0 / 7 in box</div>
+      <button class="hud-pill" id="musicBtn" onclick="toggleMusic()">♪ On</button>
 
       <button class="complete-btn" id="completeBtn" disabled onclick="handleCompleteBox()">
         Pick all 7
@@ -659,6 +663,8 @@ body {
 
 </div>
 
+<audio id="bgMusic" src="RPReplay_Final1798167989.mp3" loop preload="auto"></audio>
+
 <script>
 
 const flowers = [
@@ -744,6 +750,7 @@ const flowers = [
 
 const picked = new Set();
 let activeFlower = null;
+let musicMuted = false;
 
 const mapStage = document.getElementById("mapStage");
 const cardBackdrop = document.getElementById("cardBackdrop");
@@ -766,6 +773,25 @@ flowers.forEach(flower => {
   };
   mapStage.appendChild(btn);
 });
+
+function startMusic() {
+  const audio = document.getElementById("bgMusic");
+  if (!audio) return;
+  audio.volume = 0.35;
+  audio.play().catch(() => {});
+}
+
+function toggleMusic() {
+  const audio = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+  if (!audio) return;
+  musicMuted = !musicMuted;
+  audio.muted = musicMuted;
+  if (!musicMuted && audio.paused) {
+    audio.play().catch(() => {});
+  }
+  if (btn) btn.textContent = musicMuted ? "♪ Off" : "♪ On";
+}
 
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(screen => {
@@ -863,4 +889,3 @@ function forceCloseCard() {
 
 </body>
 </html>
-

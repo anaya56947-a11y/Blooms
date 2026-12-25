@@ -438,6 +438,7 @@ body {
 
 .letter-box.active {
   display: flex;
+  background: #14110e;
   animation: fadeIn 0.45s ease;
 }
 
@@ -577,7 +578,7 @@ body {
   <section id="envelopeScreen" class="screen">
 
     <div class="instruction-banner" id="envelopeHint">
-      Tap envelope to unfold the letter
+      Tap envelope to unfold the letter, pretty
     </div>
 
     <div class="envelope-bg">
@@ -834,6 +835,7 @@ function handleCompleteBox() {
 
 function openLetter() {
   hideHint("envelopeHint");
+  document.getElementById("envelopeScreen").classList("remove");
   letterBox.classList.add("active");
 }
 

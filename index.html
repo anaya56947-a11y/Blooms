@@ -347,21 +347,37 @@ body {
 }
 
 .flower-card {
-  width: 100%;
-  max-width: 448px;
-  padding: 78px 22px 22px;
-  border-radius: 20px;
-  border: 3px solid var(--accent-border, #c4b496);
+  width: 94%;
+  max-width: 392px;
+  padding: 56px 18px 18px;
+  border-radius: 18px;
+  border: 2.5px solid var(--accent-border, #c4b496);
   color: #2a201a;
   box-shadow: 0 14px 38px rgba(0,0,0,0.55);
   position: relative;
-  max-height: 85dvh;
+  max-height: 68dvh;
   overflow-y: auto;
   background-color: #efe5d5;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
+
+.flower-card.card-forgetmenot {
+  max-height: 62dvh;
+  padding-top: 50px;
+}
+
+.flower-card.card-forgetmenot .flower-name {
+  font-size: 1.85rem;
+}
+
+.flower-card.card-forgetmenot .flower-note {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  margin-bottom: 14px;
+}
+
 
 .flower-card::before {
   content: "";
@@ -1032,6 +1048,8 @@ function hideHint(id) {
 
 function openCard(flower) {
   activeFlower = flower;
+  flowerCard.className = `flower-card card-${flower.id}`;
+
 
   document.getElementById("cardName").textContent = flower.name;
   document.getElementById("cardMeaning").textContent = flower.meaning;

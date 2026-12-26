@@ -720,8 +720,8 @@ body {
     </div>
 
     <div class="banner-hint" id="counterHint">
-      <img src="banner.%20PNG" alt="Flower shop banner" class="banner-img" onerror="handleBannerError(this)">
-      <span class="banner-text">click on the flowers, baby</span>
+      <img src="banner.PNG" alt="Flower shop banner" class="banner-img" onerror="handleBannerError(this)">
+      
     </div>
 
     <div class="map-stage" id="mapStage">
@@ -954,15 +954,12 @@ function handleDoorError(img) {
 }
 
 function handleBannerError(img) {
-  if (!img.dataset.step) {
-    img.dataset.step = "1";
-    img.src = "banner.PNG";
-  } else {
-    img.onerror = null;
-    img.parentElement.classList.add("no-img");
-    img.remove();
-  }
+  img.onerror = null;
+  img.parentElement.classList.add("no-img");
+  img.remove();
 }
+
+
 
 const picked = new Set();
 let activeFlower = null;

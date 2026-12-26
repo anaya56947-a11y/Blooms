@@ -160,11 +160,6 @@ body {
 .hotspot:nth-child(6) { animation-delay: -2.9s; }
 .hotspot:nth-child(7) { animation-delay: -3.4s; }
 
-.hotspot.glowing {
-  box-shadow: 0 0 26px 10px rgba(255, 224, 155, 0.72);
-  background: radial-gradient(circle, rgba(255, 236, 185, 0.35), transparent 70%);
-}
-
 .hotspot.picked {
   filter: grayscale(0.65) brightness(0.62) contrast(0.9);
   opacity: 0.72;
@@ -361,13 +356,30 @@ body {
   padding: 28px;
 }
 
+#printingScreen::before {
+  content: "";
+  position: absolute;
+  inset: -25px;
+  background-image: url("counter.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.42);
+  transform: scale(1.06);
+  z-index: 0;
+}
+
 .printing-text {
+  position: relative;
+  z-index: 1;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
   font-size: 1.85rem;
   line-height: 1.35;
   max-width: 340px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  padding: 16px 22px;
+  border-radius: 16px;
+  background: rgba(20, 15, 11, 0.58);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
 }
 
 .printing-dots::after {
@@ -385,96 +397,55 @@ body {
 /* RECEIPT SCREEN */
 
 #receiptScreen {
-  background: #1e1813;
-  padding: 18px;
+  background: #1b1511;
+  padding: 16px 18px 20px;
   justify-content: space-between;
 }
 
-.receipt-panel {
-  width: 100%;
-  max-width: 420px;
-  max-height: calc(100dvh - 105px);
-  overflow-y: auto;
-  background-color: #f4ece0;
-  background-image: url("receipt. PNG");
-  background-size: cover;
-  background-position: center;
-  border-radius: 12px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
-  position: relative;
-  padding: 24px 20px;
-}
-
-.receipt-panel::before {
+#receiptScreen::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: rgba(246, 239, 228, 0.86);
-  pointer-events: none;
+  inset: -25px;
+  background-image: url("counter.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(10px) brightness(0.42);
+  transform: scale(1.06);
   z-index: 0;
 }
 
-.receipt-panel > * {
+.receipt-stage {
   position: relative;
   z-index: 1;
-}
-
-.receipt-header {
-  text-align: center;
-  border-bottom: 1.5px dashed #7b6958;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-}
-
-.receipt-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #36261d;
-}
-
-.receipt-sub {
-  font-size: 0.78rem;
-  color: #6b5b4c;
-  margin-top: 3px;
-}
-
-.receipt-items {
-  list-style: none;
+  flex: 1;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px 0;
 }
 
-.receipt-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.86rem;
-  color: #2e221b;
-  border-bottom: 1px dotted rgba(90, 74, 58, 0.35);
-  padding-bottom: 5px;
-}
-
-.receipt-total {
-  border-top: 1.5px dashed #7b6958;
-  padding-top: 10px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #4c1822;
-  display: flex;
-  justify-content: space-between;
+.receipt-img {
+  max-width: 92%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  display: block;
 }
 
 .receipt-actions {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 420px;
   display: flex;
   gap: 10px;
   justify-content: center;
-  padding-top: 12px;
+  padding-top: 10px;
   flex-shrink: 0;
 }
 
@@ -637,7 +608,7 @@ body {
 
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
-      <img src="door. PNG" alt="Flower shop door" class="scene-img">
+      <img src="door.PNG" alt="Flower shop door" class="scene-img">
       <button class="door-cta" onclick="startMusic(); showScreen('counterScreen')">
         Welcome baby :3
       </button>
@@ -671,23 +642,15 @@ body {
 
   <section id="printingScreen" class="screen">
     <div class="printing-text">
-      your receipt is being printed, gorgeous<span class="printing-dots"></span>
+      your receipt is being printed, gorgeous..<span class="printing-dots"></span>
     </div>
   </section>
 
   <!-- RECEIPT SCREEN -->
 
   <section id="receiptScreen" class="screen">
-    <div class="receipt-panel">
-      <div class="receipt-header">
-        <div class="receipt-title">WIFEY FLORIST</div>
-        <div class="receipt-sub">ORDER #007 • PAID IN LORE</div>
-      </div>
-      <ul class="receipt-items" id="receiptItems"></ul>
-      <div class="receipt-total">
-        <span>TOTAL</span>
-        <span>PRICELESS</span>
-      </div>
+    <div class="receipt-stage">
+      <img src="receipt.PNG" alt="Anniversary flower receipt" class="receipt-img">
     </div>
 
     <div class="receipt-actions">
@@ -791,52 +754,36 @@ body {
 const flowers = [
 
   {
-    id: "dahlia",
-    name: "Dahlia",
-    receiptLabel: "DAHLIA (CONSTANT)",
-    paper: "pagedahlia.JPG",
-    meaning: "Strength and standing tall in change",
-    note: "Because you stay my constant even when everything else is falling apart.",
-    x: 16, y: 36, w: 24, h: 24,
-    border: "#b4828b",
-    title: "#521a28",
-    btn: "#561f2d"
-  },
-
-  {
     id: "forgetmenot",
     name: "Forget-Me-Not",
-    receiptLabel: "4GET-ME-NOT (MILES)",
-    paper: "forgetmenotpage.JPG",
+    paper: "forgetmenotpage.jpg",
     meaning: "Faithfulness across miles and time",
     note: "These soft blue blooms stand for remembrance, faithfulness and a bond that refuses to fade with time or distance. They remind me of you, strong and resilient yet precious and delicate. Carrying the promise never forget me. No matter how many miles or hours separate us, meri jaan. You're the closest to my heart and no one will ever take that spot.",
-    x: 42, y: 36, w: 24, h: 24,
+    x: 20, y: 35, w: 24, h: 24,
     border: "#9db7cf",
     title: "#2e4b66",
     btn: "#3b5f80"
   },
 
   {
-    id: "sunflower",
-    name: "Sunflower",
-    receiptLabel: "SUN (WARMTH)",
-    paper: "sunpage.JPG",
-    meaning: "Warmth, devotion, and following the light",
-    note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
-    x: 86, y: 36, w: 24, h: 26,
-    border: "#d8c47c",
-    title: "#6d5211",
-    btn: "#7a5e19"
+    id: "dahlia",
+    name: "Dahlia",
+    paper: "dahliapage.jpg",
+    meaning: "Strength and standing tall in change",
+    note: "Because you stay my constant even when everything else is falling apart.",
+    x: 50, y: 35, w: 24, h: 24,
+    border: "#b4828b",
+    title: "#521a28",
+    btn: "#561f2d"
   },
 
   {
     id: "lilyofthevalley",
     name: "Lily of the Valley",
-    receiptLabel: "TILLY (HOME)",
-    paper: "Tillypage.JPG",
+    paper: "lilypage.jpg",
     meaning: "Sweetness, quiet devotion and home",
     note: "Traditionally carried in wedding bouquets they symbolise sweetness, quiet devotion and the return of happiness. To me, it just means finding home in someone and you, my forever love, are the closest thing to home I'll ever know :3",
-    x: 16, y: 59, w: 24, h: 24,
+    x: 80, y: 35, w: 24, h: 24,
     border: "#b9c4b0",
     title: "#3d4d35",
     btn: "#4d6144"
@@ -845,11 +792,10 @@ const flowers = [
   {
     id: "peony",
     name: "Peony",
-    receiptLabel: "PEONY (LORE)",
-    paper: "peonypage.JPG",
+    paper: "peonypage.jpg",
     meaning: "Lifelong partnership and grace",
     note: "Peonies symbolise good fortune and lifelong partnership which fits us a little too well (ofc). Five years of marriage lore and nine years since we met you're the only person I'd choose in every single lifetime if that concept even exists.",
-    x: 39, y: 59, w: 22, h: 24,
+    x: 15, y: 60, w: 21, h: 24,
     border: "#d6a6b2",
     title: "#6f3344",
     btn: "#7e3d4f"
@@ -858,11 +804,10 @@ const flowers = [
   {
     id: "gardenrose",
     name: "Garden Rose",
-    receiptLabel: "ROSE (GENTLE)",
-    paper: "rosepage.JPG",
+    paper: "rosepage.jpg",
     meaning: "Layered, unhurried tenderness",
     note: "Basically what loving you feels like: gentle, warm, and steady.",
-    x: 59, y: 59, w: 22, h: 24,
+    x: 38, y: 60, w: 21, h: 24,
     border: "#c48b8d",
     title: "#691d24",
     btn: "#75222a"
@@ -871,14 +816,25 @@ const flowers = [
   {
     id: "hydrangea",
     name: "Blue Hydrangea",
-    receiptLabel: "HYDRANGEA (SAFE)",
-    paper: "hydrangeapage.JPG",
+    paper: "hydrangeapage.jpg",
     meaning: "Deep gratitude and being understood",
     note: "Blue hydrangeas represent deep gratitude and true understanding—the kind where someone hears you without you having to over-explain. Thank you for always getting me, even through a screen when my words aren't coherent. My nervous system catches a break the moment I talk to you.",
-    x: 82, y: 59, w: 24, h: 24,
+    x: 61, y: 60, w: 21, h: 24,
     border: "#92a9cc",
     title: "#2b4269",
     btn: "#365380"
+  },
+
+  {
+    id: "sunflower",
+    name: "Sunflower",
+    paper: "sunpage.JPG",
+    meaning: "Warmth, devotion, and following the light",
+    note: "In floriography, sunflowers stand for happiness, warmth and resilience. They even track the sun from east to west just to follow the light. You're that warmth and light for me, haram. Even from miles away, I'll always turn towards you, you're the one who keeps me sane and keeps me going.",
+    x: 84, y: 60, w: 22, h: 25,
+    border: "#d8c47c",
+    title: "#6d5211",
+    btn: "#7a5e19"
   }
 
 ];
@@ -949,17 +905,8 @@ function hideHint(id) {
   }
 }
 
-function clearHotspotGlow() {
-  document.querySelectorAll(".hotspot.glowing").forEach(el => {
-    el.classList.remove("glowing");
-  });
-}
-
 function openCard(flower) {
   activeFlower = flower;
-  clearHotspotGlow();
-  const spot = document.getElementById(`spot-${flower.id}`);
-  if (spot) spot.classList.add("glowing");
 
   document.getElementById("cardName").textContent = flower.name;
   document.getElementById("cardMeaning").textContent = flower.meaning;
@@ -993,7 +940,7 @@ function updateToggleBtn() {
     btn.disabled = true;
     btn.style.opacity = "0.8";
   } else {
-    btn.textContent = "Add to order";
+    btn.textContent = "Add to box";
     btn.disabled = false;
     btn.style.opacity = "1";
   }
@@ -1008,25 +955,12 @@ function updateHUD() {
   btn.textContent = allPicked ? "Complete Order" : `Pick all ${flowers.length}`;
 }
 
-function renderReceipt() {
-  const list = document.getElementById("receiptItems");
-  list.innerHTML = "";
-  flowers.forEach((flower, idx) => {
-    const li = document.createElement("li");
-    li.className = "receipt-item";
-    const num = String(idx + 1).padStart(2, "0");
-    li.innerHTML = `<span>${num} ${flower.receiptLabel}</span><span>FREE</span>`;
-    list.appendChild(li);
-  });
-}
-
 function handleCompleteBox() {
   if (picked.size !== flowers.length) return;
-  renderReceipt();
   showScreen("printingScreen");
   printTimer = setTimeout(() => {
     showScreen("receiptScreen");
-  }, 1800);
+  }, 5000);
 }
 
 function openLetter() {
@@ -1038,7 +972,7 @@ function openLetter() {
 function goToFront() {
   picked.clear();
   document.querySelectorAll(".hotspot").forEach(spot => {
-    spot.classList.remove("picked", "glowing");
+    spot.classList.remove("picked");
   });
   updateHUD();
   document.getElementById("counterHint").classList.remove("hidden");
@@ -1054,7 +988,6 @@ function closeCard(e) {
 
 function forceCloseCard() {
   cardBackdrop.classList.remove("open");
-  clearHotspotGlow();
 }
 
 </script>

@@ -45,7 +45,7 @@ body {
 
 /* PERSISTENT MUSIC BUTTON */
 .floating-music-btn {
-  position: fixed;
+  position: absolute;
   top: 14px;
   left: 50%;
   transform: translateX(-50%);
@@ -59,6 +59,11 @@ body {
   font-size: 0.8rem;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep clear of the 3-button counter HUD */
+.app.on-counter .floating-music-btn {
+  top: 56px;
 }
 
 .screen {
@@ -250,13 +255,13 @@ body {
 
 .banner-hint {
   position: absolute;
-  bottom: 16%;
+  bottom: 18%;
   left: 50%;
   transform: translateX(-50%);
   width: min(88%, 350px);
   z-index: 25;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,7 +276,7 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: multiply;
+  border-radius: 10px;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 
@@ -293,7 +298,7 @@ body {
   position: static;
   transform: none;
   width: auto;
-  background: rgba(222, 186, 152, 0.95);
+  background: rgba(222, 186, 152, 0.96);
   color: #2c1b12;
   border: 1.5px solid #8c6244;
   border-radius: 999px;
@@ -355,6 +360,7 @@ body {
   background-color: #efe5d5;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 
 .flower-card::before {
@@ -363,9 +369,9 @@ body {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(247, 240, 227, 0.18) 0%,
-    rgba(247, 240, 227, 0.78) 30%,
-    rgba(247, 240, 227, 0.88) 100%
+    rgba(247, 240, 227, 0.08) 0%,
+    rgba(247, 240, 227, 0.72) 32%,
+    rgba(247, 240, 227, 0.86) 100%
   );
   pointer-events: none;
   z-index: 0;
@@ -685,7 +691,7 @@ body {
 
 <body>
 
-<div class="app">
+<div class="app" id="appRoot">
 
   <!-- PERSISTENT MUSIC TOGGLE -->
   <button class="floating-music-btn" id="musicBtn" onclick="toggleMusic()">♪ On</button>
@@ -694,7 +700,7 @@ body {
 
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
-      <img src="door. PNG" alt="Flower shop door" class="scene-img" onerror="this.src='door.PNG'">
+      <img src="door.%20PNG" alt="Flower shop door" class="scene-img" onload="this.dataset.loaded='1'" onerror="handleDoorError(this)">
       <button class="door-cta" onclick="startMusic(); showScreen('counterScreen')">
         Welcome baby :3
       </button>
@@ -714,7 +720,7 @@ body {
     </div>
 
     <div class="banner-hint" id="counterHint">
-      <img src="banner. PNG" alt="Flower shop banner" class="banner-img" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+      <img src="banner.%20PNG" alt="Flower shop banner" class="banner-img" onerror="handleBannerError(this)">
       <span class="banner-text">click on the flowers, baby</span>
     </div>
 
@@ -925,17 +931,45 @@ const flowers = [
 
 ];
 
-// Preload all flower paper images so cards never flash blank
+const paperCache = new Map();
+
 flowers.forEach(flower => {
   const img = new Image();
+  img.onload = () => {
+    paperCache.set(flower.paper, img.src);
+  };
   img.src = flower.paper;
 });
+
+function handleDoorError(img) {
+  if (!img.dataset.step) {
+    img.dataset.step = "1";
+    img.src = "door.PNG";
+  } else if (img.dataset.step === "1") {
+    img.dataset.step = "2";
+    img.src = "door.jpg";
+  } else {
+    img.onerror = null;
+  }
+}
+
+function handleBannerError(img) {
+  if (!img.dataset.step) {
+    img.dataset.step = "1";
+    img.src = "banner.PNG";
+  } else {
+    img.onerror = null;
+    img.parentElement.classList.add("no-img");
+    img.remove();
+  }
+}
 
 const picked = new Set();
 let activeFlower = null;
 let musicMuted = false;
 let printTimer = null;
 
+const appRoot = document.getElementById("appRoot");
 const mapStage = document.getElementById("mapStage");
 const cardBackdrop = document.getElementById("cardBackdrop");
 const flowerCard = document.getElementById("flowerCard");
@@ -987,6 +1021,7 @@ function showScreen(id) {
     screen.classList.remove("active");
   });
   document.getElementById(id).classList.add("active");
+  appRoot.classList.toggle("on-counter", id === "counterScreen");
   letterBox.classList.remove("active");
   forceCloseCard();
 }
@@ -1005,7 +1040,8 @@ function openCard(flower) {
   document.getElementById("cardMeaning").textContent = flower.meaning;
   document.getElementById("cardNote").textContent = flower.note;
 
-  flowerCard.style.backgroundImage = `url("${flower.paper}")`;
+  const paperSrc = paperCache.get(flower.paper) || flower.paper;
+  flowerCard.style.backgroundImage = `url("${paperSrc}")`;
   flowerCard.style.setProperty("--accent-border", flower.border);
   flowerCard.style.setProperty("--accent-title", flower.title);
   flowerCard.style.setProperty("--accent-btn", flower.btn);
@@ -1059,6 +1095,7 @@ function handleCompleteBox() {
 function openLetter() {
   hideHint("envelopeHint");
   document.getElementById("envelopeScreen").classList.remove("active");
+  appRoot.classList.remove("on-counter");
   letterBox.classList.add("active");
 }
 

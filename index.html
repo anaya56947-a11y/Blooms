@@ -220,7 +220,47 @@ body {
   opacity: 1;
 }
 
-/* INSTRUCTIONS */
+/* BANNER / INSTRUCTIONS */
+
+.banner-hint {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(88%, 350px);
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-hint.hidden {
+  opacity: 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.banner-text {
+  position: absolute;
+  left: 56%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: 58%;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #2c1b12;
+}
 
 .instruction-banner {
   position: absolute;
@@ -596,6 +636,10 @@ body {
   .letter-scroll-content h3 {
     font-size: 1.68rem;
   }
+
+  .banner-text {
+    font-size: 1.2rem;
+  }
 }
 </style>
 </head>
@@ -608,7 +652,7 @@ body {
 
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
-      <img src="door.PNG" alt="Flower shop door" class="scene-img">
+      <img src="door. PNG" alt="Flower shop door" class="scene-img">
       <button class="door-cta" onclick="startMusic(); showScreen('counterScreen')">
         Welcome baby :3
       </button>
@@ -628,8 +672,9 @@ body {
       </button>
     </div>
 
-    <div class="instruction-banner" id="counterHint">
-      tap flowers to add to your box, gorgeous!
+    <div class="banner-hint" id="counterHint">
+      <img src="banner. PNG" alt="Flower shop banner" class="banner-img">
+      <span class="banner-text">click on the flowers, baby</span>
     </div>
 
     <div class="map-stage" id="mapStage">
@@ -650,7 +695,7 @@ body {
 
   <section id="receiptScreen" class="screen">
     <div class="receipt-stage">
-      <img src="receipt.PNG" alt="Anniversary flower receipt" class="receipt-img">
+      <img src="receipt.jpg" alt="Anniversary flower receipt" class="receipt-img">
     </div>
 
     <div class="receipt-actions">

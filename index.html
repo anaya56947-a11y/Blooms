@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="preload" as="image" href="letter.JPG">
+<link rel="preload" as="image" href="receipt.jpg">
+<link rel="preload" as="image" href="forgetmenotpage.jpg">
+<link rel="preload" as="image" href="dahliapage.jpg">
+<link rel="preload" as="image" href="lilypage.jpg">
+<link rel="preload" as="image" href="peonypage.jpg">
+<link rel="preload" as="image" href="rosepage.jpg">
+<link rel="preload" as="image" href="hydrangeapage.jpg">
+<link rel="preload" as="image" href="sunpage.JPG">
 
 <title>For My Wifey</title>
 
@@ -33,6 +41,24 @@ body {
   margin: 0 auto;
   overflow: hidden;
   background: #14110e;
+}
+
+/* PERSISTENT MUSIC BUTTON */
+.floating-music-btn {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: rgba(36, 29, 23, 0.92);
+  color: #f3e9dc;
+  border: 1px solid rgba(223, 203, 178, 0.35);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .screen {
@@ -220,11 +246,11 @@ body {
   opacity: 1;
 }
 
-/* BANNER / INSTRUCTIONS */
+/* LOWER-MIDDLE BANNER */
 
 .banner-hint {
   position: absolute;
-  top: 62px;
+  bottom: 16%;
   left: 50%;
   transform: translateX(-50%);
   width: min(88%, 350px);
@@ -238,6 +264,7 @@ body {
 
 .banner-hint.hidden {
   opacity: 0;
+  visibility: hidden;
 }
 
 .banner-img {
@@ -262,9 +289,21 @@ body {
   color: #2c1b12;
 }
 
+.banner-hint.no-img .banner-text {
+  position: static;
+  transform: none;
+  width: auto;
+  background: rgba(222, 186, 152, 0.95);
+  color: #2c1b12;
+  border: 1.5px solid #8c6244;
+  border-radius: 999px;
+  padding: 9px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
 .instruction-banner {
   position: absolute;
-  top: 75px;
+  top: 66px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(26, 21, 17, 0.9);
@@ -324,9 +363,9 @@ body {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(247, 240, 227, 0.25) 0%,
-    rgba(247, 240, 227, 0.86) 28%,
-    rgba(247, 240, 227, 0.92) 100%
+    rgba(247, 240, 227, 0.18) 0%,
+    rgba(247, 240, 227, 0.78) 30%,
+    rgba(247, 240, 227, 0.88) 100%
   );
   pointer-events: none;
   z-index: 0;
@@ -438,7 +477,7 @@ body {
 
 #receiptScreen {
   background: #1b1511;
-  padding: 16px 18px 20px;
+  padding: 58px 18px 20px;
   justify-content: space-between;
 }
 
@@ -586,7 +625,7 @@ body {
   background-position: center;
   display: flex;
   flex-direction: column;
-  padding: 48px 27px 25px;
+  padding: 58px 27px 25px;
   overflow: hidden;
 }
 
@@ -626,7 +665,7 @@ body {
 
 @media (max-width: 380px) {
   .letter-stationery {
-    padding: 40px 21px 20px;
+    padding: 54px 21px 20px;
   }
 
   .letter-scroll-content p {
@@ -648,11 +687,14 @@ body {
 
 <div class="app">
 
+  <!-- PERSISTENT MUSIC TOGGLE -->
+  <button class="floating-music-btn" id="musicBtn" onclick="toggleMusic()">♪ On</button>
+
   <!-- DOOR -->
 
   <section id="doorScreen" class="screen active">
     <div class="scene-wrap">
-      <img src="door. PNG" alt="Flower shop door" class="scene-img">
+      <img src="door. PNG" alt="Flower shop door" class="scene-img" onerror="this.src='door.PNG'">
       <button class="door-cta" onclick="startMusic(); showScreen('counterScreen')">
         Welcome baby :3
       </button>
@@ -661,19 +703,18 @@ body {
 
   <!-- FLOWER COUNTER -->
 
-  <section id="counterScreen" class="screen">
+  <section id="counterScreen" class="screen" onclick="hideHint('counterHint')">
 
     <div class="top-hud">
       <div class="hud-pill" id="countPill">0 / 7 in box</div>
-      <button class="hud-pill" id="musicBtn" onclick="toggleMusic()">♪ On</button>
 
-      <button class="complete-btn" id="completeBtn" disabled onclick="handleCompleteBox()">
+      <button class="complete-btn" id="completeBtn" disabled onclick="event.stopPropagation(); handleCompleteBox()">
         Pick all 7
       </button>
     </div>
 
     <div class="banner-hint" id="counterHint">
-      <img src="banner. PNG" alt="Flower shop banner" class="banner-img">
+      <img src="banner. PNG" alt="Flower shop banner" class="banner-img" onerror="this.parentElement.classList.add('no-img'); this.remove();">
       <span class="banner-text">click on the flowers, baby</span>
     </div>
 
@@ -884,6 +925,12 @@ const flowers = [
 
 ];
 
+// Preload all flower paper images so cards never flash blank
+flowers.forEach(flower => {
+  const img = new Image();
+  img.src = flower.paper;
+});
+
 const picked = new Set();
 let activeFlower = null;
 let musicMuted = false;
@@ -925,6 +972,7 @@ function toggleMusic() {
   musicMuted = !musicMuted;
   audio.muted = musicMuted;
   if (!musicMuted && audio.paused) {
+    audio.volume = 0.35;
     audio.play().catch(() => {});
   }
   if (btn) btn.textContent = musicMuted ? "♪ Off" : "♪ On";
